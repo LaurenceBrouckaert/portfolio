@@ -1064,7 +1064,8 @@
           b.setAttribute('aria-label', `${pad2(i + 1)} — ${pt(card.project, 'title')}`);
           if (k !== 1) b.tabIndex = -1;    // alleen de middelste set is bereikbaar met Tab
           b.innerHTML = `<img src="${thumbSrc(card)}" alt="" draggable="false">`;
-          b.addEventListener('click', () => {
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
             if (justDragged) return;
             // Touch: eerste tik op een beeld dat niet in het midden staat → ernaartoe schuiven; tik op het grote beeld → openen
             if (inHome()) { goPage(STRIP_CAT, i); return; }   // homepagina → naar het overzicht
@@ -1323,6 +1324,14 @@
     root.addEventListener('pointerup', end);
     root.addEventListener('pointercancel', end);
     root.addEventListener('pointerleave', () => { ptr.inside = false; });
+    // Tik/klik op de grote versie (die zelf niet klikbaar is) → dat project openen. Op gsm tik je meestal daarop.
+    root.addEventListener('click', (e) => {
+      if (justDragged || !hoverEl || !preview.classList.contains('is-revealed')) return;
+      const r = previewImg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      if (inHome()) { goPage(STRIP_CAT, hoverEl.i); return; }
+      openDetail(hoverEl.i, list);
+    });
 
     window.addEventListener('resize', () => { if (list.length && (isStrip() || inHome())) build(list); });
 
