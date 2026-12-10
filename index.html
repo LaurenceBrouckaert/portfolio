@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Laurence Brouckaert — Portfolio</title>
+  <meta name="description" content="A portfolio you can spin." />
+  <meta name="theme-color" content="#F2F2F2" />
+
+  <!-- Lettertypes via Google Fonts: EB Garamond (titels, about) + Instrument Sans (labels, tekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" />
+
+  <!-- ?v=… = versienummer: wordt bij elke wijziging verhoogd, zodat de browser nooit een oude versie toont -->
+  <link rel="stylesheet" href="style.css?v=20261210152739" />
+
+</head>
+<body>
+  <!-- Effen achtergrond per tab (bv. wit bij Styling), schuift over de foto heen -->
+  <div class="bg-cover" id="bgCover" aria-hidden="true"></div>
+  <!-- Kleurvlak achter een geopende look (kleur van de outfit) -->
+  <div class="detail-bg" aria-hidden="true"></div>
+
+  <!-- ============ 3D-weergave ============ -->
+  <canvas id="stage" aria-label="Interactive ring of projects"></canvas>
+
+  <!-- Nummers boven de buis (worden per frame door app.js gepositioneerd) -->
+  <div class="ring-ui" id="ringUi" aria-hidden="false">
+    <div class="ring-labels" id="ringLabels"></div>
+  </div>
+
+  <!-- Homepagina: labels van de twee helften (klik → die pagina) -->
+  <button class="home-label home-label--top btn" type="button" data-go="graphic-design" data-label="Graphic design">Graphic design</button>
+  <button class="home-label home-label--bottom btn" type="button" data-go="styling" data-label="Styling">Styling</button>
+
+  <!-- Strook-weergave (bv. Graphic design): kleine beelden op één lijn, eindeloos scrollen -->
+  <section class="strip" id="strip" aria-hidden="true" aria-label="Projects">
+    <!-- Grote versie bij hover (achter de rij) -->
+    <figure class="strip__preview" id="stripPreview" aria-hidden="true">
+      <img id="stripPreviewImg" alt="" />
+      <figcaption id="stripPreviewLabel"></figcaption>
+    </figure>
+    <div class="strip__track" id="stripTrack"></div>
+    <aside class="strip__caption" id="stripCaption" aria-hidden="true"></aside>
+  </section>
+
+  <!-- ============ Top-bar ============ -->
+  <header class="topbar">
+    <a class="logo" href="./" id="logo">STUDIO</a>
+    <!-- Tabs (categorieën) — worden opgebouwd uit SITE.categories in projects.js -->
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Category"></nav>
+    <nav class="topbar__nav">
+      <button class="btn" id="btnIndex" type="button" aria-controls="indexPanel" aria-expanded="false">Index</button>
+      <button class="btn" id="btnAbout" type="button" aria-controls="aboutPanel" aria-expanded="false">About</button>
+      <!-- Taalknop helemaal rechts: blijft op dezelfde plek staan, ook als de andere woorden langer worden -->
+      <button class="btn btn--lang" id="btnLang" type="button" aria-label="Nederlands">NL</button>
+    </nav>
+  </header>
+
+  <!-- ============ Bottom-bar ============ -->
+  <footer class="bottombar">
+    <div class="bottombar__left mono" aria-live="polite">
+      <span id="counter">01 / 14</span>
+      <span id="currentTitle" class="bottombar__title">Project</span>
+    </div>
+    <div class="bottombar__center">
+      <button class="btn btn--back" id="btnBack" type="button">← Back to the ring</button>
+    </div>
+    <div class="bottombar__right">
+      <button class="btn" id="btnLevel" type="button" aria-pressed="false">Level view</button>
+      <button class="btn btn--next" id="btnNext" type="button">Next project →</button>
+    </div>
+  </footer>
+
+  <!-- ============ Project detail-overlay ============ -->
+  <section class="detail" id="detail" aria-hidden="true" aria-labelledby="detailTitle">
+    <!-- Alle beelden van het project onder elkaar: scrollen = door het werk -->
+    <div class="detail__scroll" id="detailScroll"></div>
+
+    <div class="detail__info">
+      <div class="detail__head" id="detailHead">
+        <p class="mono detail__no" id="detailNo">No 01 / 14</p>
+        <h2 class="detail__title" id="detailTitle">Project title</h2>
+        <dl class="meta">
+          <dt id="metaClientLabel">Client</dt><dd id="metaClient"></dd>
+          <dt id="metaTypeLabel">Type</dt><dd id="metaType"></dd>
+          <dt id="metaYearLabel">Year</dt><dd id="metaYear"></dd>
+          <dt id="metaRoleLabel">Role</dt><dd id="metaRole"></dd>
+        </dl>
+      </div>
+      <p class="detail__desc" id="detailDesc"></p>
+    </div>
+  </section>
+
+  <!-- ============ Index-paneel ============ -->
+  <section class="panel" id="indexPanel" aria-hidden="true">
+    <div class="panel__inner">
+      <div class="index-head mono" id="indexHead">
+        <span>Project</span><span>Category</span><span>Client</span><span>Type</span><span>Year</span>
+      </div>
+      <ol class="index-list" id="indexList"></ol>
+    </div>
+  </section>
+
+  <!-- ============ About-paneel ============ -->
+  <section class="panel" id="aboutPanel" aria-hidden="true">
+    <div class="panel__inner about">
+      <p class="about__text" id="aboutText"></p>
+      <dl class="meta about__meta" id="aboutMeta"></dl>
+    </div>
+    <!-- Foto bij About -->
+    <figure class="about__photo"><img src="images/about.jpg" alt="Laurence Brouckaert" loading="lazy" draggable="false"></figure>
+  </section>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript and WebGL.</p></noscript>
+
+  <!-- Three.js via CDN (klassieke build: werkt ook zonder build-tools) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="projects.js?v=20261210152739"></script>
+  <!-- Ingebakken kaartbeelden (zodat de ring ook werkt als je index.html dubbelklikt) -->
+  <script src="covers.js?v=20261210152739"></script>
+  <script src="app.js?v=20261210152739"></script>
+</body>
+</html>
