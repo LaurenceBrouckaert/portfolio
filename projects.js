@@ -573,6 +573,28 @@ window.PROJECTS = [
   },
   {
     category: 'styling',
+    title: 'Mila fit 1',
+    color: '#5b2a86',   // achtergrond als je de look opent (meest opvallende kleur van de outfit)
+    client: 'Personal',
+    type: 'Portfolio',
+    year: '2026',
+    role: 'Styling',
+    description: '', // uitleg komt later
+    // map: shoots/styling/bewerkte beelden/mila fit 1 (01.jpg = front foto; zittende foto's afgewisseld met staande)
+    images: [
+      'images/styling/mila-fit-1/01.jpg',
+      'images/styling/mila-fit-1/02.jpg',
+      'images/styling/mila-fit-1/03.jpg',
+      'images/styling/mila-fit-1/04.jpg',
+      'images/styling/mila-fit-1/05.jpg',
+      'images/styling/mila-fit-1/06.jpg',
+      'images/styling/mila-fit-1/07.jpg',
+      'images/styling/mila-fit-1/08.jpg',
+    ],
+    aspect: 0.667,
+  },
+  {
+    category: 'styling',
     title: 'Sheer Structure',
     color: '#1a1a1a',   // achtergrond als je de look opent (meest opvallende kleur van de outfit)
     client: 'Personal',
