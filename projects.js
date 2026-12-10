@@ -573,13 +573,20 @@ window.PROJECTS = [
   },
   {
     category: 'styling',
-    title: 'Mila fit 1',
+    title: 'Satin Silhouette',
     color: '#5b2a86',   // achtergrond als je de look opent (meest opvallende kleur van de outfit)
     client: 'Personal',
     type: 'Portfolio',
     year: '2026',
     role: 'Styling',
-    description: '', // uitleg komt later
+    description:
+      'A conceptual silhouette study placing full focus on form, volume, and construction. ' +
+      'Working within a single tonal palette of purple and silver, pairing a fitted basic top with layered, luminous satin fabrics and velvet ballet flats allows drape, material contrasts, and proportions to take center stage. ' +
+      'Captured with direct flash in a pared-back interior, the sculptural poses highlight the tension between the body, texture, and architecture.',
+    description_nl:
+      'Een conceptuele silhouetstudie met de volle aandacht op vorm, volume en constructie. ' +
+      'Binnen één tonaal palet van paars en zilver laat de combinatie van een aansluitende basic top met gelaagde, glanzende satijnen stoffen en fluwelen ballerina’s de val, de materiaalcontrasten en de proporties centraal staan. ' +
+      'Vastgelegd met directe flits in een sober interieur leggen de sculpturale poses de spanning bloot tussen lichaam, textuur en architectuur.',
     // map: shoots/styling/bewerkte beelden/mila fit 1 (01.jpg = front foto; zittende foto's afgewisseld met staande)
     images: [
       'images/styling/mila-fit-1/01.jpg',
