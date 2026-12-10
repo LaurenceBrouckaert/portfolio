@@ -580,9 +580,9 @@ window.PROJECTS = [
     year: '2026',
     role: 'Styling',
     description:
-      'A conceptual silhouette study placing full focus on form, volume, and construction. ' +
-      'Working within a single tonal palette of purple and silver, pairing a fitted basic top with layered, luminous satin fabrics and velvet ballet flats allows drape, material contrasts, and proportions to take center stage. ' +
-      'Captured with direct flash in a pared-back interior, the sculptural poses highlight the tension between the body, texture, and architecture.',
+      'A conceptual silhouette study placing full focus on form, volume and construction. ' +
+      'Working within a single tonal palette of purple and silver, pairing a fitted basic top with layered, luminous satin fabrics and velvet ballet flats allows drape, material contrasts and proportions to take center stage. ' +
+      'Captured with direct flash in a pared-back interior, the sculptural poses highlight the tension between the body, texture and architecture.',
     description_nl:
       'Een conceptuele silhouetstudie met de volle aandacht op vorm, volume en constructie. ' +
       'Binnen één tonaal palet van paars en zilver laat de combinatie van een aansluitende basic top met gelaagde, glanzende satijnen stoffen en fluwelen ballerina’s de val, de materiaalcontrasten en de proporties centraal staan. ' +
