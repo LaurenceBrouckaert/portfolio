@@ -69,7 +69,7 @@
     homeSplit: 0.5,        // grens tussen boven- en onderhelft (deel van de schermhoogte)
     homeRailCenter: 0.75,  // waar het rek staat (deel van de schermhoogte, van boven gemeten)
     homeRailFill: 0.4,     // hoeveel van de schermhoogte het rek inneemt
-    ringZoom: 1.1,         // hoe groot de ring in beeld staat (1 = voorste kaart ± halve schermhoogte, hoger = groter)
+    ringZoom: 0.95,        // hoe groot de ring in beeld staat (1 = voorste kaart ± halve schermhoogte, hoger = groter)
     fov: 40,
     ringElevation: 10,     // graden: hoe ver de camera boven de ring kijkt
     introElevation: 84,    // graden: vogelperspectief bij het laden
