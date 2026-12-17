@@ -250,9 +250,11 @@ window.PROJECTS = [
     year: '2026',
     role: 'Design',
     description:
-      'An interactive website for a jewellery collection, in which the pieces surface from a mountain of clothes drawn in ASCII characters.',
+      'An interactive web project about the daily ritual of wearing multiple rings. ' +
+      'Through ASCII art and typography you move through the day: from putting them on in the morning and pulling on a sweater, to taking them off again as night falls.',
     description_nl:
-      'Een interactieve website voor een collectie juwelen, waarin de stukken opduiken uit een berg kleren getekend in ASCII-tekens.',
+      'Een interactief webproject over het dagelijkse ritueel van het dragen van meerdere ringen. ' +
+      'In ASCII-art en typografie doorloop je de dag: van omdoen in de ochtend en het aandoen van een trui tot weer afdoen bij het vallen van de nacht.',
     // map: collectie juwelen
     images: [
       'images/graphic-design/collectie-juwelen/01.mp4',
