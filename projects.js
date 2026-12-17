@@ -114,6 +114,30 @@ window.PROJECTS = [
   },
   {
     category: 'graphic-design',
+    title: 'Koopverbod',
+    color: '#e6b3b8',   // achtergrond als je het project opent (meest opvallende kleur)
+    whiteText: true,    // tekst in het wit
+    client: 'School assignment',
+    type: 'Web',
+    year: '2026',
+    role: 'Design',
+    description:
+      'An interactive web project that honestly and confrontingly shows how much I buy, and why a shopping ban is truly necessary. ' +
+      'For seven weeks, a new edition appeared every week, each with its own angle and function: from pure typography, photography and a split screen between two screens ' +
+      'to a physical action (the receipt), scrolling through time, an interactive map of my purchases and a version that changes with every hour of the day.',
+    description_nl:
+      'Een interactief webproject waarin ik op een eerlijke en confronterende manier zichtbaar maak hoeveel ik koop, en waarom een koopverbod echt nodig is. ' +
+      'Zeven weken lang verscheen er elke week een nieuwe editie met een eigen insteek en functie: van pure typografie, fotografie en een split-screen tussen twee schermen ' +
+      'tot een fysieke handeling (het kassabonnetje), scrollen door de tijd, een interactieve kaart van mijn aankopen en een versie die elk uur van de dag verandert.',
+    // map: koopverbod
+    images: [
+      'images/graphic-design/koopverbod/01.mp4',
+      'images/graphic-design/koopverbod/02.mp4',   // gewone schermopname
+    ],
+    aspect: 1.336,
+  },
+  {
+    category: 'graphic-design',
     title: 'Cavalry Video',
     color: '#ee9cc0',   // achtergrond als je het project opent (meest opvallende kleur)
     client: 'School assignment',
@@ -215,6 +239,26 @@ window.PROJECTS = [
       'images/graphic-design/musikalo/12.jpg',
     ],
     aspect: 1.674,
+  },
+  {
+    category: 'graphic-design',
+    title: 'Jewellery Collection',
+    title_nl: 'Collectie juwelen',
+    color: '#43463c',   // achtergrond als je het project opent (grijs van de metalen boxen in de mockup)
+    client: 'School assignment',
+    type: 'Web',
+    year: '2026',
+    role: 'Design',
+    description:
+      'An interactive website for a jewellery collection, in which the pieces surface from a mountain of clothes drawn in ASCII characters.',
+    description_nl:
+      'Een interactieve website voor een collectie juwelen, waarin de stukken opduiken uit een berg kleren getekend in ASCII-tekens.',
+    // map: collectie juwelen
+    images: [
+      'images/graphic-design/collectie-juwelen/01.mp4',
+      'images/graphic-design/collectie-juwelen/02.mp4',   // gewone schermopname
+    ],
+    aspect: 0.667,
   },
   {
     category: 'graphic-design',

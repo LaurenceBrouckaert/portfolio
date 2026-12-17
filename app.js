@@ -1657,7 +1657,7 @@
       const c = new THREE.Color(p.color);
       const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
       document.documentElement.style.setProperty('--detail-bg', p.color);
-      document.documentElement.classList.toggle('detail-dark', lum < 0.42);
+      document.documentElement.classList.toggle('detail-dark', p.whiteText === true || lum < 0.42); // whiteText: true in projects.js = altijd witte tekst
       document.body.classList.add('detail-colored');
     } else {
       document.body.classList.remove('detail-colored');
