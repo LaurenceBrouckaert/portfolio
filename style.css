@@ -570,9 +570,24 @@ body.is-intro .ring-ui { transition-duration: 0.2s; }
   background: var(--paper);
   flex: none;
 }
+.index-row {
+  padding-left: 8px;
+  padding-right: 8px;
+  transition: padding 0.35s var(--ease), color 0.2s ease, background-color 0.2s ease;
+}
+/* Hover: de strook krijgt de kleur van het project (--row-bg / --row-fg worden in app.js gezet) */
 .index-row:hover,
-.index-row:focus-visible { padding-left: 10px; outline: none; }
+.index-row:focus-visible {
+  padding-left: 18px;
+  outline: none;
+  background: var(--row-bg, var(--fg));
+  color: var(--row-fg, var(--bg));
+  border-bottom-color: transparent;
+}
 .index-list:hover .index-row:not(:hover) { color: var(--muted); }
+/* Categorie in de index: gewone tekst (geen bolletje, geen kleur) */
+.index-row .index-cat { font: inherit; }
+.index-head { padding-left: 8px; padding-right: 8px; }
 /* Label in de index: in welke tab hangt dit project? */
 .tag {
   display: inline-block;

@@ -1767,10 +1767,17 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'index-row';
+      // Hover-kleur van de strook = de achtergrondkleur van het project (veld `color` in projects.js)
+      if (p.color) {
+        const c = new THREE.Color(p.color);
+        const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+        b.style.setProperty('--row-bg', p.color);
+        b.style.setProperty('--row-fg', (p.whiteText === true || lum < 0.42) ? '#f2f2f2' : '#111111');
+      }
       const thumb = card.sources ? coverUrl(card.cover) : card.placeholder.toDataURL('image/jpeg', 0.6);
       b.innerHTML =
         `<span class="index-title"><img src="${thumb}" alt="" loading="lazy">${pt(p, 'title')}</span>` +
-        `<span class="index-cat"><span class="tag tag--${cat.id}">${T(cat.label || '')}</span></span>` +
+        `<span class="index-cat">${T(cat.label || '')}</span>` +
         `<span class="index-client">${pt(p, 'client') || ''}</span>` +
         `<span class="index-type">${pt(p, 'type') || ''}</span>` +
         `<span class="index-year">${p.year || ''}</span>`;
